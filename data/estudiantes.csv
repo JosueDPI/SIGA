@@ -1,0 +1,6 @@
+id,cedula,nombres,correo,edad,carrera,semestre,beca
+1,0912345678,Ana Lucía Méndez,ana.mendez@universidad.edu.ec,19,Software,2,Parcial
+2,0923456789,Luis Fernando Vega,luis.vega@universidad.edu.ec,20,Software,2,Ninguna
+3,0934567890,María José Torres,maria.torres@universidad.edu.ec,21,Ciencia de Datos,4,Completa
+4,0945678901,Diego Andrés Salazar,diego.salazar@universidad.edu.ec,18,Sistemas,1,Ninguna
+5,0956789012,Valeria Sofía Paredes,valeria.paredes@universidad.edu.ec,22,Software,3,Parcial
