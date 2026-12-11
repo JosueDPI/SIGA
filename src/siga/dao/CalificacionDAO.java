@@ -9,19 +9,19 @@ import java.util.Locale;
 
 /**
  * Acceso a datos para la entidad transaccional Calificación (data/calificaciones.csv).
- * Mantiene integridad referencial con Estudiante mediante estudiante_id.
+ * Vincula cada registro con un estudiante existente mediante estudiante_id.
  */
 public class CalificacionDAO {
 
     private static final String ARCHIVO = "calificaciones.csv";
     private static final String ENCABEZADO =
-            "id,estudiante_id,asignatura,nota_parcial,nota_final,promedio,asistencia,horas_estudio,fecha,estado";
+            "id,estudiante_id,asignatura,nota_parcial,nota_final,promedio,asistencia,fecha,estado";
 
     public List<Calificacion> listarTodas() throws IOException {
         List<String[]> filas = ArchivoCsvHelper.leerFilas(ARCHIVO, ENCABEZADO);
         List<Calificacion> lista = new ArrayList<>();
         for (String[] col : filas) {
-            if (col.length < 10) {
+            if (col.length < 9) {
                 continue;
             }
             Calificacion cal = new Calificacion();
@@ -32,9 +32,8 @@ public class CalificacionDAO {
             cal.setNotaFinal(Double.parseDouble(col[4]));
             cal.setPromedio(Double.parseDouble(col[5]));
             cal.setAsistencia(Integer.parseInt(col[6]));
-            cal.setHorasEstudio(Integer.parseInt(col[7]));
-            cal.setFecha(col[8]);
-            cal.setEstado(col[9]);
+            cal.setFecha(col[7]);
+            cal.setEstado(col[8]);
             lista.add(cal);
         }
         return lista;
@@ -102,7 +101,6 @@ public class CalificacionDAO {
                     String.format(Locale.US, "%.2f", c.getNotaFinal()),
                     String.format(Locale.US, "%.2f", c.getPromedio()),
                     String.valueOf(c.getAsistencia()),
-                    String.valueOf(c.getHorasEstudio()),
                     c.getFecha(),
                     c.getEstado()
             });

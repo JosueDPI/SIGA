@@ -155,7 +155,7 @@ public class FrmPrincipal extends JFrame {
         panelOpciones.add(Box.createVerticalStrut(8));
         agregarBotonMenu(panelOpciones, VISTA_CALIFICACIONES, "Transaccional / Operativo", "Formulario 2: Calificaciones");
         panelOpciones.add(Box.createVerticalStrut(8));
-        agregarBotonMenu(panelOpciones, VISTA_DASHBOARD, "Analítico (Dashboard)", "Vista preliminar Minería");
+        agregarBotonMenu(panelOpciones, VISTA_DASHBOARD, "Analítico / Reportes", "Formulario 3: Consultas y Matriz");
 
         sidebar.add(panelOpciones, BorderLayout.CENTER);
 
@@ -267,7 +267,7 @@ public class FrmPrincipal extends JFrame {
         titulos.add(Box.createVerticalStrut(2));
         titulos.add(lblSubtituloModulo);
 
-        JLabel lblSistemaBadge = new JLabel("SIGA • Base CSV lista para Minería de Datos");
+        JLabel lblSistemaBadge = new JLabel("SIGA • Almacenamiento en Archivos CSV");
         lblSistemaBadge.setFont(EstilosUI.FUENTE_NEGRITA);
         lblSistemaBadge.setForeground(EstilosUI.PRIMARIO);
         lblSistemaBadge.setBorder(BorderFactory.createCompoundBorder(
@@ -292,11 +292,11 @@ public class FrmPrincipal extends JFrame {
             panelEstudiantes.cargarTabla();
         } else if (VISTA_CALIFICACIONES.equals(claveVista)) {
             lblTituloModulo.setText("Módulo Transaccional / Operativo — Calificaciones y Asistencia");
-            lblSubtituloModulo.setText("Formulario Interno 2: Selección dinámica de estudiante (FK) y registro en data/calificaciones.csv");
+            lblSubtituloModulo.setText("Formulario Interno 2: Selección de estudiante registrado y control en data/calificaciones.csv");
             panelCalificaciones.recargarDatos();
         } else if (VISTA_DASHBOARD.equals(claveVista)) {
-            lblTituloModulo.setText("Módulo Analítico (Dashboard) — Fase Final");
-            lblSubtituloModulo.setText("Resumen en vivo de los archivos CSV y proyección de modelos de Minería de Datos");
+            lblTituloModulo.setText("Módulo Analítico / Reportes — Consultas y Estadísticas");
+            lblSubtituloModulo.setText("Formulario Interno 3: Ordenamiento Burbuja, Búsqueda Binaria Recursiva, Matriz 2D y Exportación CSV");
             panelDashboard.actualizarMetricas();
         }
 

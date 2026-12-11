@@ -2,18 +2,17 @@ package siga.model;
 
 /**
  * Entidad Transaccional (Formulario Interno 2): Calificación y Asistencia.
- * Se vincula con Estudiante mediante estudianteId (llave foránea).
+ * Se vincula con Estudiante mediante su identificador estudianteId.
  */
 public class Calificacion {
 
     private int id;
-    private int estudianteId; // Llave foránea -> Estudiante.id
+    private int estudianteId; // Identificador del estudiante registrado en estudiantes.csv
     private String asignatura;
     private double notaParcial;
     private double notaFinal;
     private double promedio;
     private int asistencia;
-    private int horasEstudio;
     private String fecha;
     private String estado;
 
@@ -21,14 +20,13 @@ public class Calificacion {
     }
 
     public Calificacion(int id, int estudianteId, String asignatura, double notaParcial,
-                        double notaFinal, int asistencia, int horasEstudio, String fecha) {
+                        double notaFinal, int asistencia, String fecha) {
         this.id = id;
         this.estudianteId = estudianteId;
         this.asignatura = asignatura;
         this.notaParcial = notaParcial;
         this.notaFinal = notaFinal;
         this.asistencia = asistencia;
-        this.horasEstudio = horasEstudio;
         this.fecha = fecha;
         recalcularReglasDeNegocio();
     }
@@ -102,14 +100,6 @@ public class Calificacion {
 
     public void setAsistencia(int asistencia) {
         this.asistencia = asistencia;
-    }
-
-    public int getHorasEstudio() {
-        return horasEstudio;
-    }
-
-    public void setHorasEstudio(int horasEstudio) {
-        this.horasEstudio = horasEstudio;
     }
 
     public String getFecha() {

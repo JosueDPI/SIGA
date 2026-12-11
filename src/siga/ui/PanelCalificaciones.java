@@ -4,6 +4,7 @@ import siga.dao.CalificacionDAO;
 import siga.dao.EstudianteDAO;
 import siga.model.Calificacion;
 import siga.model.Estudiante;
+import siga.util.AlgoritmosAcademicos;
 import siga.util.EstilosUI;
 import siga.util.Validador;
 
@@ -44,7 +45,7 @@ import java.util.Map;
 
 /**
  * Formulario Interno 2 (Entidad Transaccional / Eventos): Calificaciones y Asistencia.
- * Consume dinámicamente los estudiantes registrados en el Formulario 1 mediante JComboBox (FK),
+ * Consume dinámicamente los estudiantes registrados en el Formulario 1 mediante JComboBox,
  * aplica reglas de negocio académicas y actualiza data/calificaciones.csv en tiempo real.
  */
 public class PanelCalificaciones extends JPanel {
@@ -58,7 +59,6 @@ public class PanelCalificaciones extends JPanel {
     private JTextField txtNotaParcial;
     private JTextField txtNotaFinal;
     private JTextField txtAsistencia;
-    private JTextField txtHorasEstudio;
     private JTextField txtFecha;
     private JTextField txtBuscar;
 
@@ -95,7 +95,7 @@ public class PanelCalificaciones extends JPanel {
         lblTitulo.setFont(EstilosUI.FUENTE_SUBTITULO);
         lblTitulo.setForeground(EstilosUI.TEXTO_OSCURO);
 
-        JLabel lblArchivo = new JLabel("Archivo conectado: data/calificaciones.csv (FK -> estudiantes.csv)");
+        JLabel lblArchivo = new JLabel("Archivo conectado: data/calificaciones.csv");
         lblArchivo.setFont(EstilosUI.FUENTE_PEQUENA);
         lblArchivo.setForeground(EstilosUI.TEXTO_SECUNDARIO);
 
@@ -127,14 +127,7 @@ public class PanelCalificaciones extends JPanel {
             }
         });
 
-        cmbAsignatura = new JComboBox<>(new String[]{
-                "Programación Estructurada",
-                "Base de Datos",
-                "Matemáticas Discretas",
-                "Estructura de Datos",
-                "Minería de Datos",
-                "Ingeniería de Software"
-        });
+        cmbAsignatura = new JComboBox<>(AlgoritmosAcademicos.ASIGNATURAS_OFICIALES);
         EstilosUI.estilizarCombo(cmbAsignatura);
         cmbAsignatura.addActionListener(e -> {
             if (!actualizandoControles) {
@@ -151,9 +144,6 @@ public class PanelCalificaciones extends JPanel {
         txtAsistencia = new JTextField();
         EstilosUI.estilizarCampoTexto(txtAsistencia);
 
-        txtHorasEstudio = new JTextField();
-        EstilosUI.estilizarCampoTexto(txtHorasEstudio);
-
         txtFecha = new JTextField(LocalDate.now().toString());
         EstilosUI.estilizarCampoTexto(txtFecha);
 
@@ -161,7 +151,7 @@ public class PanelCalificaciones extends JPanel {
         contenedorCampos.setLayout(new BoxLayout(contenedorCampos, BoxLayout.Y_AXIS));
         contenedorCampos.setOpaque(false);
 
-        // Fila 1: Estudiante (FK) y Asignatura con espacio amplio
+        // Fila 1: Estudiante y Asignatura con espacio amplio
         JPanel filaCombos = new JPanel(new GridBagLayout());
         filaCombos.setOpaque(false);
         GridBagConstraints gbc = new GridBagConstraints();
@@ -171,20 +161,19 @@ public class PanelCalificaciones extends JPanel {
 
         gbc.gridx = 0;
         gbc.weightx = 0.62;
-        filaCombos.add(EstilosUI.crearGrupoCampo("Estudiante (FK) *:", cmbEstudiante), gbc);
+        filaCombos.add(EstilosUI.crearGrupoCampo("Estudiante *:", cmbEstudiante), gbc);
 
         gbc.gridx = 1;
         gbc.weightx = 0.38;
         gbc.insets = new Insets(0, 0, 0, 0);
         filaCombos.add(EstilosUI.crearGrupoCampo("Asignatura *:", cmbAsignatura), gbc);
 
-        // Fila 2: 5 campos numéricos y fecha con ancho uniforme
-        JPanel filaNumeros = new JPanel(new GridLayout(1, 5, 12, 0));
+        // Fila 2: 4 campos numéricos y fecha con ancho uniforme
+        JPanel filaNumeros = new JPanel(new GridLayout(1, 4, 14, 0));
         filaNumeros.setOpaque(false);
         filaNumeros.add(EstilosUI.crearGrupoCampo("Nota Parcial (0-10) *:", txtNotaParcial));
         filaNumeros.add(EstilosUI.crearGrupoCampo("Nota Final (0-10) *:", txtNotaFinal));
         filaNumeros.add(EstilosUI.crearGrupoCampo("Asistencia % (0-100) *:", txtAsistencia));
-        filaNumeros.add(EstilosUI.crearGrupoCampo("Horas Estudio/Sem (0-80) *:", txtHorasEstudio));
         filaNumeros.add(EstilosUI.crearGrupoCampo("Fecha (AAAA-MM-DD) *:", txtFecha));
 
         // Fila 3: Regla de negocio visible completa sin recortes
@@ -266,8 +255,8 @@ public class PanelCalificaciones extends JPanel {
 
         modeloTabla = new DefaultTableModel(
                 new String[]{
-                        "ID", "ID Est.", "Estudiante (FK)", "Asignatura",
-                        "Parcial", "Final", "Promedio", "Asist. %", "Horas Est.", "Fecha", "Estado"
+                        "ID", "ID Est.", "Estudiante", "Asignatura",
+                        "Parcial", "Final", "Promedio", "Asist. %", "Fecha", "Estado"
                 }, 0
         ) {
             @Override
@@ -285,10 +274,9 @@ public class PanelCalificaciones extends JPanel {
         tablaCalificaciones.getColumnModel().getColumn(4).setMaxWidth(65);
         tablaCalificaciones.getColumnModel().getColumn(5).setMaxWidth(65);
         tablaCalificaciones.getColumnModel().getColumn(6).setMaxWidth(75);
-        tablaCalificaciones.getColumnModel().getColumn(7).setMaxWidth(70);
-        tablaCalificaciones.getColumnModel().getColumn(8).setMaxWidth(75);
-        tablaCalificaciones.getColumnModel().getColumn(9).setMaxWidth(95);
-        tablaCalificaciones.getColumnModel().getColumn(10).setCellRenderer(EstilosUI.crearRenderizadorEstado());
+        tablaCalificaciones.getColumnModel().getColumn(7).setMaxWidth(75);
+        tablaCalificaciones.getColumnModel().getColumn(8).setMaxWidth(95);
+        tablaCalificaciones.getColumnModel().getColumn(9).setCellRenderer(EstilosUI.crearRenderizadorEstado());
 
         tablaCalificaciones.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting() && !actualizandoControles) {
@@ -304,7 +292,7 @@ public class PanelCalificaciones extends JPanel {
     }
 
     /**
-     * Recarga el ComboBox de estudiantes (FK) y la grilla transaccional desde los CSV.
+     * Recarga el ComboBox de estudiantes y la grilla de calificaciones desde los CSV.
      * Se invoca automáticamente al entrar a la vista o al cambiar estudiantes en el Form 1.
      */
     public final void recargarDatos() {
@@ -372,7 +360,6 @@ public class PanelCalificaciones extends JPanel {
                         String.format(Locale.US, "%.2f", c.getNotaFinal()),
                         String.format(Locale.US, "%.2f", c.getPromedio()),
                         c.getAsistencia() + "%",
-                        c.getHorasEstudio() + " h",
                         c.getFecha(),
                         c.getEstado()
                 });
@@ -460,7 +447,6 @@ public class PanelCalificaciones extends JPanel {
             txtNotaParcial.setText(String.format(Locale.US, "%.2f", c.getNotaParcial()));
             txtNotaFinal.setText(String.format(Locale.US, "%.2f", c.getNotaFinal()));
             txtAsistencia.setText(String.valueOf(c.getAsistencia()));
-            txtHorasEstudio.setText(String.valueOf(c.getHorasEstudio()));
             txtFecha.setText(c.getFecha());
 
             if (seleccionarFilaTabla) {
@@ -494,7 +480,6 @@ public class PanelCalificaciones extends JPanel {
         double notaParcial;
         double notaFinal;
         int asistencia;
-        int horasEstudio;
 
         try {
             notaParcial = Validador.parsearDecimal(txtNotaParcial.getText());
@@ -535,19 +520,6 @@ public class PanelCalificaciones extends JPanel {
             return null;
         }
 
-        try {
-            horasEstudio = Integer.parseInt(txtHorasEstudio.getText().trim());
-        } catch (NumberFormatException ex) {
-            mostrarError("Las horas de estudio deben ser un número entero válido (0 a 80).");
-            txtHorasEstudio.requestFocus();
-            return null;
-        }
-        if (!Validador.estaEnRangoEntero(horasEstudio, 0, 80)) {
-            mostrarError("Las horas de estudio semanales deben estar entre 0 y 80.");
-            txtHorasEstudio.requestFocus();
-            return null;
-        }
-
         String fecha = txtFecha.getText().trim();
         try {
             LocalDate.parse(fecha);
@@ -558,7 +530,7 @@ public class PanelCalificaciones extends JPanel {
         }
 
         try {
-            // Verificación adicional de integridad referencial en disco
+            // Verificación adicional de que el estudiante exista en el archivo CSV
             if (estudianteDAO.buscarPorId(estudiante.getId()) == null) {
                 mostrarError("El estudiante seleccionado ya no existe en data/estudiantes.csv.");
                 recargarDatos();
@@ -576,7 +548,6 @@ public class PanelCalificaciones extends JPanel {
                 notaParcial,
                 notaFinal,
                 asistencia,
-                horasEstudio,
                 fecha
         );
     }
@@ -683,7 +654,6 @@ public class PanelCalificaciones extends JPanel {
             txtNotaParcial.setText("");
             txtNotaFinal.setText("");
             txtAsistencia.setText("");
-            txtHorasEstudio.setText("");
             txtFecha.setText(LocalDate.now().toString());
             tablaCalificaciones.clearSelection();
             btnRegistrar.setEnabled(true);

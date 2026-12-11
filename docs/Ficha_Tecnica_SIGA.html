@@ -18,8 +18,8 @@
             color: #111111;
             margin: 0;
             padding: 0;
-            font-size: 11pt;
-            line-height: 1.45;
+            font-size: 10.5pt;
+            line-height: 1.42;
             background: #ffffff;
         }
 
@@ -42,16 +42,16 @@
         }
 
         h2 {
-            font-size: 14pt;
+            font-size: 13.5pt;
             border-bottom: 2px solid #000000;
             padding-bottom: 4px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         h3 {
-            font-size: 11.5pt;
-            margin-top: 12px;
-            margin-bottom: 6px;
+            font-size: 11pt;
+            margin-top: 10px;
+            margin-bottom: 5px;
         }
 
         p {
@@ -63,9 +63,9 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 23.5cm;
+            min-height: 23.2cm;
             border: 1.5px solid #000000;
-            padding: 2.2cm 1.8cm;
+            padding: 2cm 1.7cm;
             text-align: center;
         }
 
@@ -89,7 +89,7 @@
         }
 
         .caratula-centro {
-            margin: 24px 0;
+            margin: 22px 0;
         }
 
         .caratula-titulo {
@@ -120,7 +120,7 @@
         .caratula-datos {
             text-align: left;
             margin: 18px auto 0 auto;
-            width: 85%;
+            width: 88%;
             border-collapse: collapse;
         }
 
@@ -132,7 +132,7 @@
         }
 
         .caratula-datos td.etiqueta {
-            width: 36%;
+            width: 35%;
             font-weight: 700;
             color: #000000;
             background: #f5f5f5;
@@ -150,19 +150,19 @@
         .caja-captura {
             border: 1.5px dashed #333333;
             background: #fafafa;
-            height: 5.5cm;
+            height: 5.4cm;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             padding: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .caja-captura img {
             max-width: 100%;
-            max-height: 5.1cm;
+            max-height: 5.0cm;
             object-fit: contain;
         }
 
@@ -181,12 +181,12 @@
             border-collapse: collapse;
             margin-top: 6px;
             margin-bottom: 10px;
-            font-size: 9.5pt;
+            font-size: 9.3pt;
         }
 
         table.ficha th, table.ficha td {
             border: 1px solid #000000;
-            padding: 6px 8px;
+            padding: 5.5px 8px;
             text-align: left;
             vertical-align: top;
         }
@@ -272,10 +272,10 @@
                 <tr>
                     <td class="etiqueta">Módulos Implementados</td>
                     <td>
-                        1. Menú Principal (Sidebar + Ruteo)<br>
-                        2. Formulario Interno 1: Gestión de Estudiantes (CRUD)<br>
-                        3. Formulario Interno 2: Calificaciones y Asistencia (FK)<br>
-                        4. Módulo Analítico (Dashboard Preliminar)
+                        1. Menú Principal (Barra lateral y navegación)<br>
+                        2. Formulario Interno 1: Gestión de Estudiantes (Guardar, Listar, Editar, Eliminar)<br>
+                        3. Formulario Interno 2: Calificaciones y Asistencia<br>
+                        4. Formulario Interno 3: Consultas, Burbuja, Búsqueda Binaria y Matriz 2D
                     </td>
                 </tr>
                 <tr>
@@ -294,116 +294,115 @@
     <section class="pagina">
         <h2>1. Evidencia de Ejecución: Menú Principal y Formularios Internos</h2>
         <p>
-            A continuación se presentan las vistas funcionales del sistema <strong>SIGA</strong> ejecutándose en NetBeans,
-            mostrando la navegación principal, el catálogo maestro de estudiantes y el registro transaccional de calificaciones.
+            A continuación se muestran las vistas funcionales del sistema <strong>SIGA</strong> ejecutándose en NetBeans,
+            incluyendo el menú de navegación principal, el registro de estudiantes y el control de calificaciones y asistencia.
         </p>
 
-        <h3>1.1 Menú Principal y Módulo Analítico (Dashboard Preliminar)</h3>
+        <h3>1.1 Menú Principal y Formulario Interno 3 (Consultas, Ordenamiento y Matriz 2D)</h3>
         <div class="caja-captura">
             <img src="captura_menu.png" alt="Captura Menú Principal" onerror="this.style.display='none';">
             <div class="texto-placeholder">
-                <strong>[Insertar aquí captura del Menú Principal / Dashboard]</strong><br>
+                <strong>[Insertar aquí captura del Menú Principal / Formulario 3]</strong><br>
                 (Si abres este archivo en Word, pega la imagen aquí con Ctrl+V; o guarda la captura como <code>docs/captura_menu.png</code>)
             </div>
         </div>
 
-        <h3>1.2 Formulario Interno 1: Gestión de Estudiantes (Entidad Maestra / Catálogo)</h3>
+        <h3>1.2 Formulario Interno 1: Gestión de Estudiantes (Catálogo Principal)</h3>
         <div class="caja-captura">
             <img src="captura_form1.png" alt="Captura Formulario 1 Estudiantes" onerror="this.style.display='none';">
             <div class="texto-placeholder">
-                <strong>[Insertar aquí captura del Formulario 1 — Estudiantes con la tabla y validaciones]</strong><br>
+                <strong>[Insertar aquí captura del Formulario 1 — Estudiantes con la tabla y botones de gestión]</strong><br>
                 (Pegar imagen en Word o guardar como <code>docs/captura_form1.png</code>)
             </div>
         </div>
 
-        <h3>1.3 Formulario Interno 2: Calificaciones y Asistencia (Entidad Transaccional)</h3>
+        <h3>1.3 Formulario Interno 2: Calificaciones y Asistencia (Registro Operativo)</h3>
         <div class="caja-captura">
             <img src="captura_form2.png" alt="Captura Formulario 2 Calificaciones" onerror="this.style.display='none';">
             <div class="texto-placeholder">
-                <strong>[Insertar aquí captura del Formulario 2 — Desplegable Estudiante (FK) y tabla en tiempo real]</strong><br>
+                <strong>[Insertar aquí captura del Formulario 2 — Lista de estudiantes y tabla de calificaciones]</strong><br>
                 (Pegar imagen en Word o guardar como <code>docs/captura_form2.png</code>)
             </div>
         </div>
     </section>
 
-    <!-- ==================== PÁGINA 3: ESQUEMA RELACIONAL ==================== -->
+    <!-- ==================== PÁGINA 3: ESTRUCTURA DE ARCHIVOS CSV ==================== -->
     <section class="pagina">
-        <h2>2. Fragmento del Esquema Relacional (Tablas Conectadas)</h2>
+        <h2>2. Estructura y Conexión de los Archivos de Datos (.csv)</h2>
         <p>
-            El sistema almacena la información de forma estructurada en dos archivos planos (<code>.csv</code>) ubicados en la carpeta
-            <code>data/</code>. La tabla maestra <strong>estudiantes.csv</strong> se conecta en una relación de uno a muchos (<strong>1 : N</strong>)
-            con la tabla transaccional <strong>calificaciones.csv</strong> mediante el campo <code>estudiante_id</code> (llave foránea),
-            garantizando la integridad referencial desde el Formulario 2 y preparando los datos numéricos para la fase final de Minería de Datos.
+            El sistema guarda toda la información en dos archivos de texto separados por comas (<code>.csv</code>) dentro de la carpeta
+            <code>data/</code>. El archivo <strong>estudiantes.csv</strong> almacena los datos generales de cada estudiante con un número
+            identificador (<code>id</code>), y el archivo <strong>calificaciones.csv</strong> guarda las notas y asistencia asociadas a ese
+            mismo número mediante el campo <code>estudiante_id</code>, de modo que ambos formularios trabajan sincronizados.
         </p>
 
         <div class="diagrama-box">
-            <svg width="640" height="235" viewBox="0 0 640 235" xmlns="http://www.w3.org/2000/svg">
-                <!-- Tabla Maestra: estudiantes.csv -->
-                <rect x="10" y="12" width="245" height="210" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
-                <rect x="10" y="12" width="245" height="34" fill="#efefef" stroke="#000000" stroke-width="1.5"/>
-                <text x="132" y="28" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#000000">estudiantes.csv</text>
-                <text x="132" y="41" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#000000">(Formulario 1 — Entidad Maestra)</text>
-                <text x="22" y="64" font-family="Segoe UI, Arial" font-size="10.5" font-weight="bold" fill="#000000">[PK] id : int</text>
-                <text x="22" y="84" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">[UK] cedula : String (10 dígitos)</text>
-                <text x="22" y="104" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">nombres : String</text>
-                <text x="22" y="124" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">correo : String</text>
-                <text x="22" y="144" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">edad : int (15 - 99)</text>
-                <text x="22" y="164" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">carrera : String</text>
-                <text x="22" y="184" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">semestre : int (1 - 10)</text>
-                <text x="22" y="204" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">beca : String</text>
+            <svg width="640" height="232" viewBox="0 0 640 232" xmlns="http://www.w3.org/2000/svg">
+                <!-- Archivo 1: estudiantes.csv -->
+                <rect x="10" y="10" width="245" height="210" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+                <rect x="10" y="10" width="245" height="34" fill="#efefef" stroke="#000000" stroke-width="1.5"/>
+                <text x="132" y="26" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#000000">data/estudiantes.csv</text>
+                <text x="132" y="39" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#000000">(Formulario 1 — Estudiantes)</text>
+                <text x="22" y="62" font-family="Segoe UI, Arial" font-size="10.5" font-weight="bold" fill="#000000">id : entero (autogenerado)</text>
+                <text x="22" y="82" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">cedula : texto (10 dígitos, única)</text>
+                <text x="22" y="102" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">nombres : texto</text>
+                <text x="22" y="122" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">correo : texto</text>
+                <text x="22" y="142" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">edad : entero (15 - 99)</text>
+                <text x="22" y="162" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">carrera : texto</text>
+                <text x="22" y="182" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">semestre : entero (1 - 10)</text>
+                <text x="22" y="202" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">beca : texto</text>
 
-                <!-- Línea de relación 1 : N -->
-                <line x1="255" y1="60" x2="365" y2="80" stroke="#000000" stroke-width="1.8"/>
-                <polygon points="255,60 265,56 263,65" fill="#000000"/>
-                <text x="266" y="52" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#000000">1</text>
-                <text x="348" y="72" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#000000">N</text>
-                <text x="310" y="104" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="bold" fill="#000000">FK: estudiante_id</text>
+                <!-- Línea de conexión entre archivos -->
+                <line x1="255" y1="58" x2="365" y2="78" stroke="#000000" stroke-width="1.8"/>
+                <polygon points="365,78 355,72 356,82" fill="#000000"/>
+                <text x="310" y="54" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="bold" fill="#000000">Se carga en lista</text>
+                <text x="310" y="96" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="bold" fill="#000000">por código (id)</text>
 
-                <!-- Tabla Transaccional: calificaciones.csv -->
-                <rect x="365" y="12" width="265" height="215" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
-                <rect x="365" y="12" width="265" height="34" fill="#efefef" stroke="#000000" stroke-width="1.5"/>
-                <text x="497" y="28" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#000000">calificaciones.csv</text>
-                <text x="497" y="41" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#000000">(Formulario 2 — Entidad Transaccional)</text>
-                <text x="377" y="64" font-family="Segoe UI, Arial" font-size="10.5" font-weight="bold" fill="#000000">[PK] id : int</text>
-                <text x="377" y="83" font-family="Segoe UI, Arial" font-size="10.5" font-weight="bold" fill="#000000">[FK] estudiante_id : int</text>
-                <text x="377" y="101" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">asignatura : String</text>
-                <text x="377" y="119" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">nota_parcial : double (0.00 - 10.00)</text>
-                <text x="377" y="137" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">nota_final : double (0.00 - 10.00)</text>
-                <text x="377" y="155" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">promedio : double (calculado)</text>
-                <text x="377" y="173" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">asistencia : int (0 - 100%)</text>
-                <text x="377" y="191" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">horas_estudio : int (0 - 80)</text>
-                <text x="377" y="209" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">fecha : Date | estado : String</text>
+                <!-- Archivo 2: calificaciones.csv -->
+                <rect x="365" y="10" width="265" height="214" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+                <rect x="365" y="10" width="265" height="34" fill="#efefef" stroke="#000000" stroke-width="1.5"/>
+                <text x="497" y="26" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#000000">data/calificaciones.csv</text>
+                <text x="497" y="39" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#000000">(Formulario 2 — Calificaciones)</text>
+                <text x="377" y="62" font-family="Segoe UI, Arial" font-size="10.5" font-weight="bold" fill="#000000">id : entero (autogenerado)</text>
+                <text x="377" y="81" font-family="Segoe UI, Arial" font-size="10.5" font-weight="bold" fill="#000000">estudiante_id : entero (código)</text>
+                <text x="377" y="99" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">asignatura : texto</text>
+                <text x="377" y="117" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">nota_parcial : decimal (0.00 - 10.00)</text>
+                <text x="377" y="135" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">nota_final : decimal (0.00 - 10.00)</text>
+                <text x="377" y="153" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">promedio : decimal (calculado)</text>
+                <text x="377" y="171" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">asistencia : entero (0 - 100%)</text>
+                <text x="377" y="191" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">fecha : texto (AAAA-MM-DD)</text>
+                <text x="377" y="211" font-family="Segoe UI, Arial" font-size="10.5" fill="#000000">estado : texto (calculado)</text>
             </svg>
         </div>
 
         <div class="dos-columnas">
             <div class="col">
-                <h3>Reglas de Integridad Referencial</h3>
+                <h3>Validaciones y Conexión entre Formularios</h3>
                 <table class="ficha">
                     <tr>
-                        <th>Operación</th>
-                        <th>Comportamiento implementado</th>
+                        <th>Control</th>
+                        <th>Comportamiento en el sistema</th>
                     </tr>
                     <tr>
-                        <td><strong>Inserción (Form 2)</strong></td>
-                        <td>Solo permite elegir estudiantes existentes desde el <code>JComboBox</code> conectado a <code>estudiantes.csv</code>.</td>
+                        <td><strong>Lista Dinámica</strong></td>
+                        <td>El desplegable del Formulario 2 lee en tiempo real los estudiantes guardados en <code>estudiantes.csv</code>.</td>
                     </tr>
                     <tr>
-                        <td><strong>Edición (Form 1)</strong></td>
-                        <td>Al cambiar el nombre o cédula de un estudiante, la tabla del Formulario 2 se actualiza por su <code>id</code>.</td>
+                        <td><strong>Datos Válidos</strong></td>
+                        <td>Controla campos obligatorios, cédula única de 10 dígitos, correo válido y rangos numéricos correctos.</td>
                     </tr>
                     <tr>
-                        <td><strong>Eliminación (Form 1)</strong></td>
-                        <td>Bloquea el borrado si el estudiante ya tiene calificaciones registradas en <code>calificaciones.csv</code>.</td>
+                        <td><strong>Control al Borrar</strong></td>
+                        <td>Impide eliminar un estudiante si todavía tiene calificaciones guardadas en <code>calificaciones.csv</code>.</td>
                     </tr>
                 </table>
             </div>
             <div class="col">
-                <h3>Reglas de Negocio (Minería de Datos)</h3>
+                <h3>Reglas de Cálculo Automático (Form 2)</h3>
                 <table class="ficha">
                     <tr>
-                        <th>Cálculo / Estado</th>
-                        <th>Regla aplicada automáticamente</th>
+                        <th>Campo / Estado</th>
+                        <th>Condición aplicada en Java</th>
                     </tr>
                     <tr>
                         <td><strong>Promedio</strong></td>
@@ -430,7 +429,7 @@
     <section class="pagina">
         <h2>3. Bitácora de Herramientas y Prompts de IA</h2>
         <p>
-            Para construir la arquitectura de navegación, las vistas en Java Swing y la lógica de conexión con archivos
+            Para construir el menú principal, las ventanas internas en Java Swing y la lectura y escritura en archivos
             <code>.csv</code> se utilizaron las siguientes herramientas y consultas guiadas con Inteligencia Artificial:
         </p>
 
@@ -442,19 +441,19 @@
             </tr>
             <tr>
                 <td><strong>Apache NetBeans 18 (Ant)</strong></td>
-                <td>IDE de desarrollo para estructurar paquetes, compilar y ejecutar el sistema en Java (JDK 18).</td>
+                <td>IDE de desarrollo para organizar paquetes, compilar y ejecutar el proyecto en Java (JDK 18).</td>
             </tr>
             <tr>
-                <td><strong>Java Swing + java.nio / io</strong></td>
-                <td>Construcción del menú lateral, formularios, tablas en tiempo real y lectura/escritura de archivos <code>.csv</code>.</td>
+                <td><strong>Java Swing + java.io / nio</strong></td>
+                <td>Diseño de la interfaz de escritorio, tablas en tiempo real y guardado de registros en archivos <code>.csv</code>.</td>
             </tr>
             <tr>
                 <td><strong>Asistente de IA (Antigravity)</strong></td>
-                <td>Apoyo para diseñar la interfaz, estructurar el CRUD, validar entradas, conectar la llave foránea y depurar errores visuales.</td>
+                <td>Apoyo para diseñar el menú, programar los formularios, validar datos, conectar ambos archivos y corregir errores visuales.</td>
             </tr>
             <tr>
                 <td><strong>Git / GitHub</strong></td>
-                <td>Control de versiones del código fuente y almacenamiento de los archivos de datos del equipo.</td>
+                <td>Repositorio compartido para almacenar el código fuente y los archivos de datos del equipo.</td>
             </tr>
         </table>
 
@@ -468,41 +467,41 @@
             <tr>
                 <td><strong>1. Temática y archivo de datos</strong></td>
                 <td class="prompt-texto">
-                    "Vamos a hacer este proyecto en Java con NetBeans sobre un menú y dos formularios conectados a un archivo de datos para después usar minería de datos. ¿Qué temática sencilla recomiendas y qué conviene usar, .txt o .csv?"
+                    "Vamos a hacer este proyecto en Java con NetBeans con un menú y dos formularios conectados a un archivo de datos. ¿Qué temática fácil de explicar nos recomiendas y cuál es la diferencia entre guardar en .txt o en .csv?"
                 </td>
-                <td>Elección de temática académica (Estudiantes y Calificaciones) y formato <code>.csv</code>.</td>
+                <td>Elección del tema académico (Estudiantes y Calificaciones) y formato <code>.csv</code>.</td>
             </tr>
             <tr>
                 <td><strong>2. Menú Principal (Componente 1)</strong></td>
                 <td class="prompt-texto">
                     "Crea el proyecto en NetBeans con Ant llamado SIGA. Haz un menú principal con barra lateral oscura que tenga los módulos de Estudiantes, Calificaciones y Dashboard preliminar, y que muestre los nombres Jossue Moya, Jeremy Abad y Carlos Pozo."
                 </td>
-                <td>Ventana <code>FrmPrincipal</code> con navegación por <code>CardLayout</code> e indicador de módulo activo.</td>
+                <td>Ventana <code>FrmPrincipal</code> con navegación fluida y botón activo resaltado.</td>
             </tr>
             <tr>
                 <td><strong>3. Formulario 1 y Validaciones</strong></td>
                 <td class="prompt-texto">
                     "Programa el Formulario 1 de Estudiantes conectado a estudiantes.csv. Necesito que guarde, liste con buscador, edite y elimine, y que valide cédula de 10 números, correo correcto, edad entre 15 y 99 y campos obligatorios."
                 </td>
-                <td><code>PanelEstudiantes</code> y <code>EstudianteDAO</code> con CRUD completo y clase <code>Validador</code>.</td>
+                <td><code>PanelEstudiantes</code> y <code>EstudianteDAO</code> con operaciones completas y clase <code>Validador</code>.</td>
             </tr>
             <tr>
-                <td><strong>4. Formulario 2 y Llave Foránea (FK)</strong></td>
+                <td><strong>4. Formulario 2 y Conexión de Lista</strong></td>
                 <td class="prompt-texto">
-                    "Ahora haz el Formulario 2 para guardar notas y asistencia en calificaciones.csv, con un ComboBox que cargue los estudiantes del Formulario 1 para relacionarlos por ID. Que calcule el promedio y diga si está Aprobado, En Riesgo o Reprobado."
+                    "Ahora haz el Formulario 2 para guardar notas y asistencia en calificaciones.csv, con un desplegable que cargue los estudiantes del Formulario 1 para no escribirlos de nuevo. Que calcule el promedio y muestre si está Aprobado, En Riesgo o Reprobado."
                 </td>
-                <td><code>PanelCalificaciones</code> y <code>CalificacionDAO</code> con carga dinámica FK y tabla en tiempo real.</td>
+                <td><code>PanelCalificaciones</code> y <code>CalificacionDAO</code> conectados al archivo de estudiantes.</td>
             </tr>
             <tr>
-                <td><strong>5. Corrección visual y de edición</strong></td>
+                <td><strong>5. Formulario 3 y ajustes visuales</strong></td>
                 <td class="prompt-texto">
-                    "En Windows los botones del menú salían blancos, algunas cajas de texto del segundo formulario no se veían y necesito que el combo de Estudiante FK empiece sin nadie seleccionado y al elegir un estudiante cargue sus notas para poder editarlas."
+                    "En Windows los botones del menú salían blancos y algunas cajas no se veían. Además, convierte el tercer módulo en un formulario de reportes que ordene con Burbuja usando switch, busque estudiantes con búsqueda binaria recursiva, llene una matriz 2D por materia y exporte a CSV."
                 </td>
-                <td>Botones pintados en <code>EstilosUI</code>, ajuste de diseño y autocarga para editar calificaciones.</td>
+                <td>Corrección visual en <code>EstilosUI</code>, edición en Form 2 y Formulario 3 completo en <code>AlgoritmosAcademicos</code> y <code>PanelDashboard</code>.</td>
             </tr>
         </table>
 
-        <div class="nota-ayuda">
+        <div class="nota-ayuda no-print">
             <strong>Nota para exportar a PDF:</strong> Abre este archivo en <strong>Microsoft Word</strong> o en tu navegador (<strong>Edge / Chrome</strong>),
             inserta tus 3 capturas en la página 2 y presiona <strong>Ctrl + P &rarr; Guardar como PDF</strong> verificando que el resultado tenga exactamente <strong>4 páginas</strong>.
         </div>

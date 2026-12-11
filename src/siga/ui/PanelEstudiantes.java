@@ -30,7 +30,7 @@ import java.util.List;
 /**
  * Formulario Interno 1 (Entidad Maestra / Catálogo): Gestión de Estudiantes.
  * Implementa operaciones CRUD completas sobre data/estudiantes.csv con
- * validaciones de entrada e integridad referencial al eliminar.
+ * validaciones de entrada y control de registros asociados al eliminar.
  */
 public class PanelEstudiantes extends JPanel {
 
@@ -401,13 +401,13 @@ public class PanelEstudiantes extends JPanel {
         try {
             int asociadas = calificacionDAO.contarPorEstudiante(idSeleccionado);
             if (asociadas > 0) {
-                mostrarError("Integridad Referencial:\nNo se puede eliminar al estudiante #" + idSeleccionado
+                mostrarError("No se puede eliminar al estudiante #" + idSeleccionado
                         + " porque tiene " + asociadas + " calificación(es) registrada(s) en data/calificaciones.csv.\n"
-                        + "Elimine primero sus registros transaccionales en el Formulario 2.");
+                        + "Elimine primero sus calificaciones en el Formulario 2.");
                 return;
             }
         } catch (IOException ex) {
-            mostrarError("No se pudo verificar integridad referencial:\n" + ex.getMessage());
+            mostrarError("No se pudo verificar si el estudiante tiene calificaciones:\n" + ex.getMessage());
             return;
         }
 
